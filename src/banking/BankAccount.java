@@ -65,7 +65,7 @@ public class BankAccount {
     }
 
     // Other methods
-    void deposit(float depositAmount) {
+    void deposit(double depositAmount) {
         if (depositAmount > 0) {
             this.balance = this.balance + depositAmount;
         } else {
@@ -73,7 +73,7 @@ public class BankAccount {
         }
     }
 
-    void withdrawal(float withdrawalAmount) {
+    void withdraw(double withdrawalAmount) {
 
         if (withdrawalAmount < 0) {
             System.out.println("Withdrawal amount must be greater than zero.");
