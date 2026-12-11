@@ -1,21 +1,42 @@
 package banking;
 
 public class BankAccount {
-    private int accountNumber;
+    private String accountNumber;
     private String accountHolder;
     private String accountType;
     private float balance;
 
     // Constructor method
-    BankAccount(int accountNumber, String accountHolder, String accountType, float balance) {
-        this.accountNumber = accountNumber;
-        this.accountHolder = accountHolder;
+    BankAccount(String accountNumber, String accountHolder, String accountType, float balance) {
+        // Validation syntax for accountNumber
+        if (accountNumber == null || accountNumber.isEmpty()) {
+            System.out.println("Account number cannot be empty.");
+            return;
+        } else {
+            this.accountNumber = accountNumber;
+        }
+
+        // Validation syntax for accountHolder
+        if (accountHolder == null || accountHolder.isEmpty()) {
+            System.out.println("Account holder cannot be empty.");
+            return;
+        } else {
+            this.accountHolder = accountHolder;
+        }
+
+        // Validation syntax for balance
+        if (balance < 0) {
+            System.out.println("Balance must be greater than zero.");
+            return;
+        } else {
+            this.balance = balance;
+        }
+
         this.accountType = accountType;
-        this.balance = balance;
     }
 
     // Getter methods
-    int getAccountNumber() {
+    String getAccountNumber() {
         return accountNumber;
     }
 
@@ -42,11 +63,24 @@ public class BankAccount {
 
     // Other methods
     void deposit(float depositAmount) {
-        this.balance = this.balance + depositAmount;
+        if (depositAmount > 0) {
+            this.balance = this.balance + depositAmount;
+        } else {
+            System.out.println("Deposit amount must be greater than zero.");
+        }
     }
 
     void withdrawal(float withdrawalAmount) {
-        this.balance = this.balance - withdrawalAmount;
+
+        if (withdrawalAmount < 0) {
+            System.out.println("Withdrawal amount must be greater than zero.");
+            return;
+        } else if (withdrawalAmount > getAccountBalance()) {
+            System.out.println("Your withdrawal amount exceeds your balance.");
+            return;
+        } else {
+            this.balance = this.balance - withdrawalAmount;
+        }
     }
 
     void displayAccountDetails() {
