@@ -1,16 +1,19 @@
 package banking;
 
 public class BankAccount {
-    private String accountNumber;
+    private int accountNumber;
     private String accountHolder;
     private String accountType;
-    private float balance;
+    private double balance;
+
+    // default Constructor method
+    BankAccount() {};
 
     // Constructor method
-    BankAccount(String accountNumber, String accountHolder, String accountType, float balance) {
+    BankAccount(int accountNumber, String accountHolder, String accountType, double balance) {
         // Validation syntax for accountNumber
-        if (accountNumber == null || accountNumber.isEmpty()) {
-            System.out.println("Account number cannot be empty.");
+        if (accountNumber < 0) {
+            System.out.println("Account number cannot be less than zero.");
             return;
         } else {
             this.accountNumber = accountNumber;
@@ -36,7 +39,7 @@ public class BankAccount {
     }
 
     // Getter methods
-    String getAccountNumber() {
+    int getAccountNumber() {
         return accountNumber;
     }
 
@@ -48,7 +51,7 @@ public class BankAccount {
         return accountType;
     }
 
-    float getAccountBalance() {
+    double getAccountBalance() {
         return balance;
     }
     
@@ -84,7 +87,7 @@ public class BankAccount {
     }
 
     void displayAccountDetails() {
-        System.out.println("Account number:" + this.accountNumber);
+        System.out.println("Account number: " + this.accountNumber);
         System.out.println("Account holder: " + this.accountHolder);
         System.out.println("Account type: " + this.accountType);
         System.out.println("Balance: " + this.balance);
